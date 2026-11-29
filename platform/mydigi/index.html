@@ -1,99 +1,19 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MyDigi | Customer Portal</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#17233d;font:15px Arial,sans-serif;line-height:1.55}.top{background:#101b35;color:white;padding:18px 5%}.brand{font-size:21px;font-weight:800}.brand span{color:#8eb2ff}.nav{float:right}.nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:14px}.wrap{max-width:1050px;margin:auto;padding:28px 20px}.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.12;margin:10px 0}.hero p,.muted{color:#68758c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:22px 0}.card{background:white;border:1px solid #e4e9f1;border-radius:16px;padding:22px}h2,h3{margin-top:0}label{display:block;font-weight:bold;font-size:13px;margin:13px 0 5px}input,select,textarea{width:100%;padding:12px;border:1px solid #dce2ec;border-radius:8px;font:inherit;background:#fff}button{border:0;background:#315ee8;color:white;padding:12px 16px;border-radius:9px;font-weight:bold;margin:12px 8px 0 0;cursor:pointer}.secondary{background:#e9eef8;color:#24385f}.note{background:#edf3ff;border-radius:12px;padding:14px;color:#42577f;font-size:13px;margin-top:14px}.status{padding:12px;border-radius:9px;background:#f5f7fb;margin-top:12px;white-space:pre-wrap;font-size:13px}.hidden{display:none}.tag{display:inline-block;background:#e9efff;color:#3154b9;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:bold}.footer{color:#8791a4;font-size:12px;padding:20px 0}@media(max-width:650px){.nav{float:none;margin-top:12px}.nav a{margin:0 12px 0 0}.wrap{padding:22px 16px}}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../shared/backend.js"></script>
-</head><body>
-<header class="top"><div class="brand">My<span>Digi</span> Application</div><nav class="nav"><a href="../">Home</a><a href="./">MyDigi</a><a href="../mycontrol/">MyControl</a></nav></header>
-<main class="wrap">
-<section class="hero"><div class="tag">CUSTOMER PORTAL · TWO-PORTAL TRIAL</div><h1>Bring your business needs.<br>We will organise the solution.</h1><p>Sign in or create an account, then submit your service requirement. Your request is stored securely in the MyDigi database.</p></section>
-<section class="grid">
-<article class="card" id="authCard"><h2>Customer access</h2><p class="muted">Enter the 10-digit mobile number linked to your WhatsApp. We will send a one-time password to that number.</p>
-<label>WhatsApp mobile number</label><input id="phoneLogin" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="9876543210">
-<button id="sendOtp">Send WhatsApp OTP</button>
-<div id="otpArea" class="hidden"><label>Enter OTP</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter verification code"><button id="verifyOtp">Verify and continue</button><button id="resendOtp" class="secondary">Resend OTP</button></div>
-<div class="note">Enter only the 10 digits of the WhatsApp-linked mobile number. No country code is needed. WhatsApp OTP delivery must be enabled for this Supabase project before live customer verification can work.</div></article>
-<article class="card"><h2>Account status</h2><p id="accountState" class="muted">Not verified.</p><button id="signout" class="secondary hidden">Sign out</button><div id="authMessage" class="status" role="status" aria-live="polite">Verify your WhatsApp number to continue.</div></article>
-<article class="card"><h2>Account status</h2><p id="accountState" class="muted">Not signed in.</p><button id="signout" class="secondary hidden">Sign out</button><div id="authMessage" class="status" role="status" aria-live="polite">Create an account or sign in to continue.</div></article>
-</section>
-<section class="card hidden" id="requestCard"><span class="tag">NEW SERVICE REQUEST</span><h2 style="margin-top:12px">What help do you need?</h2>
-<form id="requestForm">
-<label>Choose a service</label><select id="service" required><option value="">Select service</option><option value="digital_marketing">My Digital Marketing</option><option value="e_catalogue">E-Catalogue</option><option value="my_payment">My Payment</option><option value="teacher">Teacher</option></select>
-<label>Request title</label><input id="title" required maxlength="120" placeholder="Example: Create a product catalogue">
-<label>Your name</label><input id="fullName" required maxlength="100" placeholder="Your name">
-<label>Mobile number (optional)</label><input id="phone" inputmode="tel" maxlength="20" placeholder="Mobile number">
-<label>Business / work type</label><select id="business"><option value="">Select type</option><option>Home business</option><option>Retail shop</option><option>Street vendor</option><option>Teacher / trainer</option><option>Creator / influencer</option><option>Other</option></select>
-<label>Tell us what you need</label><textarea id="details" rows="4" required maxlength="3000" placeholder="Describe your requirement. Do not include passwords or sensitive financial information."></textarea>
-<button type="submit" id="submitRequest">Submit service request</button>
-</form><div id="requestMessage" class="status" role="status" aria-live="polite">Your request will be sent to MyDigi securely after submission.</div></section>
-<div class="note">Trial mode: customer requests are submitted directly into the shared MyDigi database for owner review in MyControl. MyPartner is reserved for a later phase. File uploads, plan approval and payment verification will be added in later stages.</div>
-<div class="footer">MyDigi Application · Customer Portal · Supabase Auth + Database</div>
-</main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyDigi Customer Portal</title><style>
+:root{--n:#101b35;--g:#d9b66d;--line:#e4e9f1;--muted:#68758a}*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#1b2942;font:15px/1.5 Arial,sans-serif}.top{background:var(--n);color:white;padding:17px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.top a{color:#f1dfb9;text-decoration:none}main{max-width:950px;margin:auto;padding:22px 14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}.muted{color:var(--muted)}label{display:block;font-weight:700;font-size:13px;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d6deea;border-radius:8px;font:inherit}button{border:0;border-radius:8px;padding:11px 15px;background:var(--n);color:white;font-weight:800;cursor:pointer;margin:7px 5px 0 0}.gold{background:var(--g);color:#1c2941}.light{background:#eaf0f8;color:#243a5d}.msg{padding:11px;border-radius:8px;background:#f3f5f8;margin-top:12px;white-space:pre-wrap}.hidden{display:none!important}.service{padding:11px;border:1px solid var(--line);border-radius:9px;margin:8px 0}.tag{font-size:11px;color:#73541d;background:#f5ecd9;border-radius:20px;padding:5px 9px;font-weight:bold}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../shared/operational-backend.js"></script></head><body><header class="top"><b>MyDigi Application</b><nav><a href="../">Home</a> · <a href="../mycontrol/">MyControl</a></nav></header><main><p class="tag">CUSTOMER PORTAL · TRIAL</p><h1>Bring your business needs. We will organise the solution.</h1><p class="muted">Sign in or create an account. New accounts are reviewed by MyDigi before service requests can be submitted.</p>
+<section class="card" id="auth"><h2>Customer sign in</h2><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="login">Sign in</button><div id="loginMsg" class="msg">Use your registered email and password.</div><hr><h3>Create customer account</h3><label>Full name</label><input id="name"><label>Email</label><input id="newEmail" type="email"><label>WhatsApp / mobile number</label><input id="phone" type="tel"><label>Create password (minimum 8 characters)</label><input id="newPassword" type="password" minlength="8"><button class="gold" id="signup">Create account</button><div id="signupMsg" class="msg">Use a valid email address. Email verification may be required by Supabase.</div></section>
+<section class="card hidden" id="account"><h2 id="welcome">MyDigi account</h2><div id="accountMsg" class="msg"></div><button class="light" id="logout">Sign out</button></section>
+<section class="card hidden" id="requestCard"><p class="tag">NEW SERVICE REQUEST</p><h2>What help do you need?</h2><form id="requestForm"><label>Service</label><select id="service" required><option value="">Loading…</option></select><label>Request title</label><input id="title" required maxlength="120" placeholder="Example: Create a product catalogue"><label>Business type</label><select id="business"><option value="">Select type</option><option>Home business</option><option>Retail shop</option><option>Street vendor</option><option>Teacher / trainer</option><option>Creator / influencer</option><option>Other</option></select><label>Requirement details</label><textarea id="details" required rows="4" maxlength="3000"></textarea><button id="submit">Submit request</button></form><div id="requestMsg" class="msg"></div></section>
+<section class="card hidden" id="history"><h2>My service requests</h2><div id="historyRows"></div></section></main>
 <script>
-(() => {
- const client=window.myDigiSupabase;
- const byId=id=>document.getElementById(id);
- const say=(id,msg)=>{byId(id).textContent=msg;};
- let pendingPhone="";
- if(!client){say("authMessage","Connection library did not load. Refresh the page or try again later.");return;}
- function normalisePhone(raw){
-   const digits=raw.replace(/\D/g,"");
-   return digits.length===10 ? "+91"+digits : "";
- }
- async function refresh(){
-   const {data:{session}}=await client.auth.getSession();
-   const user=session?.user;
-   byId("accountState").textContent=user?"Verified WhatsApp: "+(user.phone||""):"Not verified.";
-   byId("requestCard").classList.toggle("hidden",!user);
-   byId("signout").classList.toggle("hidden",!user);
-   byId("authCard").classList.toggle("hidden",!!user);
-   if(user)say("authMessage","WhatsApp number verified. You can submit a service request.");
- }
- async function sendOtp(){
-   const entered=byId("phoneLogin").value.replace(/\D/g,"");
-   const phone=normalisePhone(entered);
-   if(!phone){say("authMessage","Enter exactly 10 digits of the mobile number linked to your WhatsApp.");return;}
-   pendingPhone=phone;
-   byId("sendOtp").disabled=true;say("authMessage","Requesting WhatsApp verification code…");
-   const {error}=await client.auth.signInWithOtp({phone,options:{channel:"whatsapp"}});
-   byId("sendOtp").disabled=false;
-   if(error){say("authMessage","OTP could not be sent: "+error.message+" Check that WhatsApp OTP delivery is configured in Supabase.");return;}
-   byId("otpArea").classList.remove("hidden");
-   say("authMessage","OTP request accepted for "+phone+". Check WhatsApp and enter the code here.");
- }
- byId("sendOtp").addEventListener("click",sendOtp);
- byId("resendOtp").addEventListener("click",sendOtp);
- byId("verifyOtp").addEventListener("click",async()=>{
-   const token=byId("otp").value.trim();
-   if(!pendingPhone||!token){say("authMessage","Enter the OTP sent to your WhatsApp number.");return;}
-   byId("verifyOtp").disabled=true;say("authMessage","Verifying code…");
-   const {error}=await client.auth.verifyOtp({phone:pendingPhone,token,type:"sms"});
-   byId("verifyOtp").disabled=false;
-   if(error){say("authMessage","Verification failed: "+error.message);return;}
-   say("authMessage","WhatsApp number verified successfully.");await refresh();
- });
- byId("signout").addEventListener("click",async()=>{
-   const {error}=await client.auth.signOut();say("authMessage",error?error.message:"Signed out.");await refresh();
- });
- byId("requestForm").addEventListener("submit",async event=>{
-   event.preventDefault();
-   const {data:{user}}=await client.auth.getUser();
-   if(!user){say("requestMessage","Please verify your WhatsApp number again.");await refresh();return;}
-   const service=byId("service").value;
-   const title=byId("title").value.trim();
-   const requirements={full_name:byId("fullName").value.trim(),phone:user.phone||byId("phone").value.trim(),business_type:byId("business").value,details:byId("details").value.trim()};
-   byId("submitRequest").disabled=true;say("requestMessage","Submitting your request securely…");
-   const {data,error}=await client.from("md_requests").insert({customer_id:user.id,service_key:service,partner_id:null,title,requirements,status:"submitted"}).select("id").single();
-   byId("submitRequest").disabled=false;
-   if(error){say("requestMessage","Not submitted: "+error.message);return;}
-   say("requestMessage","Request received successfully. Reference: "+data.id+". MyDigi will review it.");
-   byId("requestForm").reset();
- });
- client.auth.onAuthStateChange(()=>{refresh();});
- refresh();
+(()=>{const db=window.myDigiSupabase,$=id=>document.getElementById(id),say=(id,t)=>$(id).textContent=t;if(!db){say('loginMsg','Connection failed to load.');return}let serviceRows=[];
+async function services(){const {data,error}=await db.from('mydigi_services').select('id,service_code,service_name').eq('is_active',true).order('display_order');if(error){say('requestMsg','Services unavailable: '+error.message);return}serviceRows=data||[];$('service').innerHTML='<option value="">Select service</option>'+serviceRows.map(s=>'<option value="'+s.id+'">'+s.service_code+' · '+s.service_name+'</option>').join('')}
+async function history(){const {data,error}=await db.from('mydigi_requests').select('request_code,title,status,created_at,mydigi_services(service_name)').order('created_at',{ascending:false});if(error){$('historyRows').textContent=error.message;return}$('historyRows').innerHTML=(data||[]).map(r=>'<div class="service"><b>'+esc(r.request_code)+' · '+esc(r.title)+'</b><br>'+esc(r.mydigi_services?.service_name||'')+' · '+esc(r.status)+' · '+new Date(r.created_at).toLocaleDateString()+'</div>').join('')||'No requests yet.'}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function refresh(){const {data:{user}}=await db.auth.getUser();$('auth').classList.toggle('hidden',!!user);$('account').classList.toggle('hidden',!user);$('requestCard').classList.add('hidden');$('history').classList.add('hidden');if(!user)return;const {data:c,error}=await db.from('mydigi_customers').select('id,full_name,account_status').eq('auth_user_id',user.id).maybeSingle();$('welcome').textContent='Welcome'+(c?.full_name?' '+c.full_name:'');if(error||!c){say('accountMsg','Your customer profile is being prepared. Contact MyDigi support if this continues.');return}say('accountMsg','Account status: '+c.account_status.toUpperCase()+(c.account_status==='active'?' · You can submit a service request.':' · Awaiting owner verification.'));if(c.account_status==='active'){$('requestCard').classList.remove('hidden');$('history').classList.remove('hidden');await services();await history()}}
+$('login').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});say('loginMsg',error?error.message:'Signed in.');if(!error)await refresh()};
+$('signup').onclick=async()=>{const full_name=$('name').value.trim(),email=$('newEmail').value.trim(),password=$('newPassword').value;if(!full_name||!email||password.length<8){say('signupMsg','Enter name, email and a password of at least 8 characters.');return}const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name,phone:$('phone').value.trim()}}});say('signupMsg',error?error.message:(data.session?'Account created. It will be activated after owner review.':'Account created. Check email if verification is enabled, then sign in.')) ;if(data.session)await refresh()};
+$('requestForm').onsubmit=async e=>{e.preventDefault();const {data:{user}}=await db.auth.getUser();const {data:c,error:ce}=await db.from('mydigi_customers').select('id,account_status').eq('auth_user_id',user.id).single();if(ce||c.account_status!=='active'){say('requestMsg','Your account is not active.');return}const {data,error}=await db.from('mydigi_requests').insert({customer_id:c.id,service_id:$('service').value,title:$('title').value.trim(),requirements:{business_type:$('business').value,details:$('details').value.trim()}}).select('request_code').single();say('requestMsg',error?'Not submitted: '+error.message:'Request received. Reference: '+data.request_code);if(!error){$('requestForm').reset();await history()}};
+$('logout').onclick=async()=>{await db.auth.signOut();await refresh()};db.auth.onAuthStateChange(()=>setTimeout(refresh,0));services();refresh();
 })();
-</script>
-</body></html>
+</script></body></html>
