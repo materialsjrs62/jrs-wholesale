@@ -391,15 +391,17 @@ header nav .nav-cta-empty{
   --paper:#F8F6F1;--ink:#1E1E1E;--muted:#586474;--line:#e5dfd2;
 }
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.65}
+body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.65;padding-bottom:90px}
 header{
   background:linear-gradient(115deg,#081a32 0%,#0B1F3A 68%,#173553 100%);
   border-bottom:2px solid var(--gold);
   box-shadow:0 5px 18px rgba(11,31,58,.12);
 }
-.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:0}
+.brand{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,3.3vw,36px);font-weight:700;letter-spacing:0}
 .brand-main{line-height:1.18}
 .brand-byline,.brand-tagline,nav,.btn{font-family:Inter,Arial,sans-serif}
+.brand-byline{font-size:16px;line-height:1.5}
+.brand-tagline{font-size:15px;line-height:1.5}
 nav{gap:8px}
 nav a,.btn{border-radius:9px}
 .navlink{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.045)}
@@ -465,6 +467,10 @@ header nav .nav-cta-box{
 header nav .nav-cta-title{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:800;line-height:1.25}
 header nav .nav-cta-action{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;line-height:1.25;min-height:17px;color:#e8c879}
 header nav .nav-cta-empty{visibility:hidden}
+/* Keep the Admin entry visually quieter while retaining its full clickable area. */
+header nav .nav-cta-box[href="../mydigi-admin/"]{background:transparent!important;color:#f4e6bd!important;border:1px solid var(--gold)!important;box-shadow:none!important}
+header nav .nav-cta-box[href="../mydigi-admin/"] .nav-cta-title{color:#f4e6bd!important}
+header nav .nav-cta-box[href="../mydigi-admin/"] .nav-cta-action{display:none!important}
 /* Keep the three CTA cards together in one balanced row on every screen. */
 header nav{
   display:grid;
@@ -592,9 +598,10 @@ header nav .nav-cta-empty{display:none !important}
 
 <style id="erp-16-services-banner">
 /* ERP solutions banner and guide; existing service card and image dimensions are untouched. */
-.hero-banner-line{font-family:'Playfair Display',Georgia,serif;font-size:clamp(27px,4vw,43px);line-height:1.18;color:#f0cf86;margin:0 0 16px;max-width:900px}
+.hero-banner-line{font-family:'Playfair Display',Georgia,serif;font-size:clamp(23px,3.2vw,35px);line-height:1.25;color:#fff;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;margin:0 0 16px;max-width:900px}
+.hero-gold{color:#f0cf86}
 .hero-description{max-width:850px;color:#f2f4f8;font-size:clamp(15px,1.35vw,18px);line-height:1.7;margin:0 0 18px}
-.hero-join-pill{display:inline-flex;align-items:center;justify-content:center;background:#e8c879;color:#0B1F3A;border:1px solid #f4dda5;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;box-shadow:0 4px 12px #0002;margin:0 0 22px}
+.hero-join-pill{display:inline-flex;flex-wrap:wrap;white-space:normal;text-align:center;max-width:100%;align-items:center;justify-content:center;background:#e8c879;color:#0B1F3A;border:1px solid #f4dda5;border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;line-height:1.35;box-shadow:0 4px 12px #0002;margin:0 0 22px}
 .priority-label{display:inline-block;margin:0 0 9px;padding:5px 10px;border-radius:999px;background:#0B1F3A;color:#f4d58f;font-size:11px;font-weight:800;letter-spacing:1px}
 .services-more{margin-top:18px;padding:17px 20px;border:1px dashed #c9a24b;border-radius:13px;background:#fffaf0;color:#0B1F3A;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .services-more strong{font-size:16px}.services-more span{font-size:14px;color:#586474}
@@ -641,7 +648,7 @@ models:[{title:'B2C – Service to End User',description:'Services and solutions
 stats:[{value:'25 Years',label:'Experience'},{value:'40',label:'Projects in Last One Year'},{value:'₹70 Cr',label:'Volume in Last Six Months'},{value:'12',label:'Corporate Associations'}],
 work:[],associations:[],updates:[],whatsapp:[]};
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(c){$('heroTitle').textContent=c.hero_title||defaults.hero_title;$('heroText').textContent=c.hero_text||defaults.hero_text;const ns={...defaults.numbers_say,...(c.numbers_say||{})};const rawDate=String(ns.updated_on||defaults.numbers_say.updated_on).slice(0,10);const dateParts=rawDate.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);const dateText=dateParts?dateParts[3]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][Number(dateParts[2])-1]+' '+dateParts[1]:rawDate;$('numbersSay').innerHTML='<h2>What Numbers Say</h2><p class="numbers-date">Updated as on: '+esc(dateText)+'</p><div class="numbers-grid"><article class="number-card"><span class="number-label">Customers B2C Added</span><strong>'+esc(ns.customers_value)+'</strong><p>'+esc(ns.customers_detail)+'</p></article><article class="number-card"><span class="number-label">Service Providers B2B Added</span><strong>'+esc(ns.providers_value)+'</strong><p>'+esc(ns.providers_detail)+'</p></article><article class="number-card"><span class="number-label">Channel Partners Added</span><strong>'+esc(ns.partners_value)+'</strong><p>Channel partners</p></article><article class="number-card"><span class="number-label">Current Month Progress</span><strong>'+esc(ns.progress_value)+'</strong><p>'+esc(ns.progress_detail)+'</p></article><article class="number-card"><span class="number-label">Business Revenue Growth</span><strong>'+esc(ns.revenue_value)+'</strong><p>'+esc(ns.revenue_detail)+'</p></article></div>';if(c.hero_image){const v=c.hero_image_view;const crop=v? ' style="object-fit:cover;object-position:'+Number(v.x??50)+'% '+Number(v.y??50)+'%;transform:scale('+Number(v.zoom??1)+')"' : ''; $('heroArt').innerHTML='<img alt="MyDigi banner" src="'+esc(c.hero_image)+'"'+crop+'>';} 
+function render(c){const heroHeading=String(c.hero_title||defaults.hero_title);$('heroTitle').innerHTML=esc(heroHeading).replace('16 ERP-Based Solutions','<span class="hero-gold">16 ERP-Based Solutions</span>');$('heroText').textContent=c.hero_text||defaults.hero_text;const ns={...defaults.numbers_say,...(c.numbers_say||{})};const rawDate=String(ns.updated_on||defaults.numbers_say.updated_on).slice(0,10);const dateParts=rawDate.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);const dateText=dateParts?dateParts[3]+' '+['January','February','March','April','May','June','July','August','September','October','November','December'][Number(dateParts[2])-1]+' '+dateParts[1]:rawDate;$('numbersSay').innerHTML='<h2>What Numbers Say</h2><p class="numbers-date">Updated as on: '+esc(dateText)+'</p><div class="numbers-grid"><article class="number-card"><span class="number-label">Customers B2C Added</span><strong>'+esc(ns.customers_value)+'</strong><p>'+esc(ns.customers_detail)+'</p></article><article class="number-card"><span class="number-label">Service Providers B2B Added</span><strong>'+esc(ns.providers_value)+'</strong><p>'+esc(ns.providers_detail)+'</p></article><article class="number-card"><span class="number-label">Channel Partners Added</span><strong>'+esc(ns.partners_value)+'</strong><p>Channel partners</p></article><article class="number-card"><span class="number-label">Current Month Progress</span><strong>'+esc(ns.progress_value)+'</strong><p>'+esc(ns.progress_detail)+'</p></article><article class="number-card"><span class="number-label">Business Revenue Growth</span><strong>'+esc(ns.revenue_value)+'</strong><p>'+esc(ns.revenue_detail)+'</p></article></div>';if(c.hero_image){const v=c.hero_image_view;const crop=v? ' style="object-fit:cover;object-position:'+Number(v.x??50)+'% '+Number(v.y??50)+'%;transform:scale('+Number(v.zoom??1)+')"' : ''; $('heroArt').innerHTML='<img alt="MyDigi banner" src="'+esc(c.hero_image)+'"'+crop+'>';} 
 const serviceLink=url=>{const u=String(url||'').trim();return (u.startsWith('https://')||u.startsWith('http://')||u.startsWith('#'))?'<a class="btn btn-gold service-link" href="'+esc(u)+'"'+(u.startsWith('#')?'':' target="_blank" rel="noopener"')+'>Know More</a>':''};$('serviceGrid').innerHTML=(c.services||defaults.services).filter(x=>x.visible!==false).slice(0,6).map((s,i)=>'<article class="card"><div class="service-img">'+(s.image?'<img loading="lazy" alt="'+esc(s.title)+'" src="'+esc(s.image)+'"'+(s.image_view?' style="object-fit:contain;object-position:'+Number(s.image_view.x??50)+'% '+Number(s.image_view.y??50)+'%;transform:scale('+Number(s.image_view.zoom??1)+')"':'')+'>':esc(s.title))+'</div><div class="service-body"><span class="priority-label">PRIORITY '+(i+1)+'</span><div class="service-title-row"><h3>'+esc(s.title)+'</h3><div class="service-actions">'+serviceLink(s.link1||s.link)+'</div></div><p>'+esc(s.description)+'</p></div></article>').join('');
 $('exploreOptions').innerHTML=(c.explore_options||defaults.explore_options).filter(o=>o&&o.url&&o.url.trim()).slice(0,10).map((o,i)=>'<a href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.label||('Option '+(i+1)))+' ↗</a>').join('')||'<span style="color:#68758a;padding:8px">Service links will be updated here.</span>';
 const businessModels=Array.isArray(c.models)?c.models.slice():defaults.models.slice();if(!businessModels.some(m=>m.title==='Trading Wholesale'))businessModels.push(defaults.models[3]);$('modelGrid').innerHTML=businessModels.filter(x=>x.visible!==false).map(s=>'<article class="model">'+(s.image?'<div class="model-image"><img loading="lazy" alt="'+esc(s.title)+'" src="'+esc(s.image)+'"'+(s.image_view?' style="object-fit:cover;object-position:'+Number(s.image_view.x??50)+'% '+Number(s.image_view.y??50)+'%;transform:scale('+Number(s.image_view.zoom??1)+')"':'')+'></div>':'')+'<div class="model-body"><h3>'+esc(s.title)+'</h3><p>'+esc(s.description)+'</p>'+serviceLink(s.link||'#contact')+'</div></article>').join('');
