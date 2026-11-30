@@ -186,7 +186,131 @@ footer{color:var(--muted);font-size:12px;line-height:1.5}
 @media(max-width:900px){#numbersSay .numbers-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){#numbersSay{padding:12px}#numbersSay .numbers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#numbersSay .number-card{min-height:132px;padding:12px 8px}#numbersSay .number-card strong{font-size:clamp(22px,6vw,28px)}#numbersSay .number-label{font-size:11px}#numbersSay .number-card p{font-size:11px}}
 </style>
-<style id="business-model-media">#models .model{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}#models .model-image{height:clamp(280px,30vw,360px);background:#fff;overflow:hidden;display:grid;place-items:center}#models .model-image img{width:100%;height:100%;object-fit:contain;display:block}#models .model-body{padding:18px;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px}#models .model-body h3{margin:0}#models .model-body p{margin:0}#models .model-body .service-link{margin-top:auto}@media(max-width:760px){#models .model-image{height:clamp(250px,68vw,330px)}}</style></head>
+<style id="business-model-media">#models .model{padding:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}#models .model-image{height:clamp(280px,30vw,360px);background:#fff;overflow:hidden;display:grid;place-items:center}#models .model-image img{width:100%;height:100%;object-fit:contain;display:block}#models .model-body{padding:18px;display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px}#models .model-body h3{margin:0}#models .model-body p{margin:0}#models .model-body .service-link{margin-top:auto}@media(max-width:760px){#models .model-image{height:clamp(250px,68vw,330px)}}</style>
+<style id="mydigi-premium-visual-redesign">
+/* Premium visual-only refresh. Existing markup, scripts, data, links and integrations remain unchanged. */
+:root{
+  --navy:#0b1730;--navy2:#1c355c;--gold:#e2bf75;--ink:#17243b;
+  --muted:#52627a;--paper:#f4f6fa;--line:#dce3ed;
+}
+body{font-size:16px;line-height:1.65;background:#f3f5f9;color:var(--ink)}
+header{
+  min-height:112px;padding:20px max(5%,calc((100% - 1160px)/2));
+  background:linear-gradient(112deg,#09152d 0%,#14294b 62%,#203c63 100%);
+  border-bottom:3px solid var(--gold);box-shadow:0 8px 24px rgba(8,20,42,.18);
+  gap:20px;
+}
+.brand{font-size:clamp(30px,3.4vw,36px);letter-spacing:.2px}
+.brand-byline{font-size:16px;margin-top:9px}
+.brand-tagline{font-size:15px;margin-top:7px}
+header .brand>div:last-child{font-size:15px!important}
+nav{gap:10px;align-items:center}
+nav a,.btn{
+  min-height:48px;padding:13px 17px;border-radius:10px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;line-height:1.35;font-weight:800;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.navlink{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.navlink:hover{background:rgba(255,255,255,.16)}
+.btn-gold{background:linear-gradient(135deg,#f0d28f,#d9b66d);color:#101b35;box-shadow:0 4px 12px rgba(217,182,109,.2)}
+.btn-outline{border:1px solid #d9c18d;color:#fff;background:rgba(255,255,255,.05)}
+main{padding-top:28px}
+.hero{
+  border:1px solid rgba(226,191,117,.55);
+  background:linear-gradient(125deg,#0a1730 0%,#172f54 60%,#23446b 100%);
+  border-radius:22px;padding:clamp(30px,4.4vw,52px);
+  box-shadow:0 14px 36px rgba(12,28,54,.14);gap:26px;
+}
+.hero-banner-line{font-size:clamp(23px,2.7vw,32px);line-height:1.38;font-weight:800}
+.hero p:not(.hero-banner-line){font-size:16px;line-height:1.7}
+.hero-art{min-height:300px;border:2px solid rgba(226,191,117,.7);border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.section{margin-top:40px}
+.head{margin-bottom:20px}
+.head h2,.numbers-say h2,.contact h2{font-size:clamp(24px,2.2vw,29px);line-height:1.3;letter-spacing:.1px}
+.head p{font-size:16px;line-height:1.6}
+#services,#models,#credibility{padding:clamp(24px,3vw,34px);border-radius:20px}
+#services{background:linear-gradient(135deg,#fff7e5,#fff0cf)}
+#models{background:linear-gradient(135deg,#eef5ff,#e5effb)}
+#credibility{background:linear-gradient(135deg,#f7f8fb,#e9edf4)}
+.card,.model,.stat,.work,.update{
+  border:1px solid #d9e1ec;border-radius:16px;
+  box-shadow:0 7px 20px rgba(16,33,60,.08);
+}
+.service-body{padding:21px 20px 17px;min-height:140px}
+.service-body h3,.model h3{font-size:20px;line-height:1.4}
+.service-body p,.model p,.body p{font-size:15px;line-height:1.65}
+.service-img{min-height:260px;border-top:1px solid #e2e7ef}
+#models .model-image{min-height:300px}
+#models .model-body{padding:21px;gap:10px}
+#numbersSay{padding:20px;border-radius:18px;box-shadow:0 10px 28px rgba(9,24,48,.12)}
+#numbersSay h2{font-size:25px}
+#numbersSay .numbers-date{font-size:14px;padding:8px 15px}
+#numbersSay .numbers-grid{gap:12px}
+#numbersSay .number-card{min-height:156px;padding:17px 12px;border-radius:14px}
+#numbersSay .number-label{font-size:14px;min-height:38px}
+#numbersSay .number-card strong{font-size:clamp(25px,2.3vw,33px)}
+#numbersSay .number-card p{font-size:13px;line-height:1.5}
+.stat{padding:22px;min-height:118px}
+.stat strong{font-size:31px}
+.stat span{font-size:14px}
+.association{font-size:15px;padding:13px 17px;border-radius:11px}
+.body a{font-size:15px}
+.contact{padding:30px;border:1px solid rgba(226,191,117,.5);box-shadow:0 10px 28px rgba(9,24,48,.14)}
+.contact p{font-size:15px}
+.contact-security-note{font-size:13px}
+footer{font-size:14px;padding-top:32px}
+.explore-options{min-width:300px;padding:12px;border:1px solid #e3e8f0}
+.explore-options a{font-size:15px;padding:13px 15px;min-height:46px}
+.service-title-row .service-link{font-size:14px;padding:10px 13px;min-height:44px}
+@media(max-width:760px){
+  header{min-height:0;padding:18px 16px;gap:16px}
+  .brand{font-size:30px}
+  .brand-byline{font-size:15px}
+  .brand-tagline{font-size:15px}
+  nav{gap:9px}
+  nav a,.btn{min-height:48px;padding:12px 14px;font-size:15px}
+  .hero{padding:26px 22px}
+  .hero-banner-line{font-size:clamp(22px,4.8vw,28px)}
+  .hero-art{min-height:280px}
+  .head h2,.numbers-say h2,.contact h2{font-size:24px}
+  .head p{font-size:15px}
+  .service-img{min-height:270px}
+  #models .model-image{min-height:280px}
+  .service-body{min-height:140px}
+  #numbersSay{padding:16px}
+  #numbersSay .number-card{min-height:148px}
+  #numbersSay .number-label{font-size:13px}
+  #numbersSay .number-card p{font-size:13px}
+  .stat{min-height:118px}
+}
+@media(max-width:520px){
+  body{font-size:15px}
+  header{padding:17px 15px}
+  .brand{font-size:28px}
+  .brand-byline,.brand-tagline{font-size:14px}
+  nav a,.btn{min-height:48px;padding:12px 13px;font-size:14px}
+  .hero{padding:24px 18px}
+  .hero-banner-line{font-size:22px;line-height:1.4}
+  .hero-art{min-height:270px}
+  .head h2,.numbers-say h2,.contact h2{font-size:23px}
+  .head p,.service-body p,.model p,.body p,.contact p{font-size:14px}
+  .service-body h3,.model h3{font-size:19px}
+  .service-img{min-height:270px}
+  #models .model-image{min-height:270px}
+  #numbersSay{padding:14px}
+  #numbersSay .numbers-grid{gap:10px}
+  #numbersSay .number-card{min-height:144px;padding:13px 9px}
+  #numbersSay .number-label{font-size:12px}
+  #numbersSay .number-card strong{font-size:25px}
+  #numbersSay .number-card p{font-size:12px}
+  .stat{padding:19px;min-height:112px}
+  .stat strong{font-size:28px}
+  .stat span{font-size:13px}
+  .explore-options{min-width:min(300px,85vw)}
+}
+</style>
+</head>
 <body><header><div class="brand"><div class="brand-main"><span style="color:#fff">Mydigi</span> <span>|</span> <span><em>digital growth made simple</em></span></div><div class="brand-byline">By Tapas · Founder, <a href="https://remotepmc.github.io/confident-closer-pwa/index.html?refresh=20&amp;utm_source=chatgpt.com" target="_blank" rel="noopener">Confident Closer</a></div><div class="brand-tagline">We help you grow your business digitally online with ERP automation.</div><div style="margin-top:7px;font-size:14px;font-weight:800"><a href="https://wa.me/917894531187" target="_blank" rel="noopener" style="color:#f0cf86;text-decoration:underline;text-underline-offset:3px">WhatsApp 7894531187 · talk&chat for help</a></div></div><nav><a class="navlink" href="#services">Services</a><a class="navlink" href="#models">Business Models</a><a class="navlink" href="#contact">Contact</a><a class="btn btn-gold" href="https://remotepmc.github.io/ceg-payment-assurance/" target="_blank" rel="noopener">Project</a><a class="btn btn-gold" href="../mydigi-admin/">Admin</a><a class="btn btn-outline" href="visitor-signup/">Visitor Sign up</a></nav></header>
 <main>
 <section class="hero"><div><p id="heroText" class="hero-banner-line">Explore our digital Services (B2C), Grow Your Business (B2B), and Join Us as a Channel Partner. Visitor Sign up ☝️ above to share your details. Discover our services , achievements and refer numbers for understanding.</p><div class="numbers-say" id="numbersSay"></div><details class="explore-menu"><summary class="btn btn-gold">Explore Service</summary><div class="explore-options" id="exploreOptions"><span style="color:#68758a;padding:8px">Service links will be updated here.</span></div></details></div><div class="hero-art" id="heroArt">MYDIGI<br>Digital Services & Business Support</div></section>
