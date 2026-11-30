@@ -509,6 +509,87 @@ header .brand a[href^="https://wa.me/"]{
 }
 </style>
 
+
+<style id="mydigi-cta-mobile-fix">
+/* CTA-only correction: three equal pale-gold cards, with centered readable labels. */
+header nav{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  align-items:stretch !important;
+  justify-items:stretch !important;
+  gap:8px !important;
+  width:100%;
+}
+header nav .nav-cta-box{
+  box-sizing:border-box !important;
+  display:flex !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:none !important;
+  min-height:68px !important;
+  height:68px !important;
+  flex:none !important;
+  margin:0 !important;
+  padding:7px 5px !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  text-align:center !important;
+  color:#0B1F3A !important;
+  background:#F4E6BD !important;
+  border:1px solid #C9A24B !important;
+  border-radius:10px !important;
+  box-shadow:0 2px 7px rgba(11,31,58,.10) !important;
+  overflow:hidden;
+}
+header nav .nav-cta-box:hover{
+  background:#EEDBA8 !important;
+}
+header nav .nav-cta-title{
+  display:block !important;
+  width:100% !important;
+  margin:0 !important;
+  color:#0B1F3A !important;
+  font-size:15px !important;
+  font-weight:800 !important;
+  line-height:1.2 !important;
+  text-align:center !important;
+  overflow-wrap:anywhere;
+}
+header nav .nav-cta-action{
+  display:block !important;
+  width:100% !important;
+  min-height:0 !important;
+  margin:0 !important;
+  color:#243B56 !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  line-height:1.2 !important;
+  text-align:center !important;
+  text-decoration:underline !important;
+  text-underline-offset:2px;
+  overflow-wrap:anywhere;
+}
+header nav .nav-cta-empty{display:none !important}
+@media(max-width:760px){
+  header nav{gap:6px !important}
+  header nav .nav-cta-box{
+    height:68px !important;
+    min-height:68px !important;
+    padding:6px 4px !important;
+  }
+  header nav .nav-cta-title{font-size:13px !important}
+  header nav .nav-cta-action{font-size:12px !important}
+}
+@media(max-width:360px){
+  header nav{gap:4px !important}
+  header nav .nav-cta-box{height:72px !important;min-height:72px !important}
+  header nav .nav-cta-title{font-size:12px !important}
+  header nav .nav-cta-action{font-size:11px !important}
+}
+</style>
+
 </head>
 <body><header><div class="brand"><div class="brand-main"><span style="color:#fff">Mydigi</span> <span>|</span> <span><em>digital growth made simple</em></span></div><div class="brand-byline">By Tapas · Founder, <a href="https://remotepmc.github.io/confident-closer-pwa/index.html?refresh=20&amp;utm_source=chatgpt.com" target="_blank" rel="noopener">Confident Closer</a></div><div class="brand-tagline">We help you grow your business digitally online with ERP automation.</div><div style="margin-top:7px;font-size:14px;font-weight:800"><a href="https://wa.me/917894531187" target="_blank" rel="noopener" style="color:#f0cf86;text-decoration:underline;text-underline-offset:3px">WhatsApp 7894531187 · talk&chat for help</a></div></div><nav><a class="navlink" href="#services">Services</a><a class="navlink" href="#models">Business Models</a><a class="navlink" href="#contact">Contact</a><a class="nav-cta-box" href="visitor-signup/"><span class="nav-cta-title">Visitors Sign Up</span><span class="nav-cta-action">Join Free</span></a><a class="nav-cta-box" href="https://remotepmc.github.io/ceg-payment-assurance/" target="_blank" rel="noopener"><span class="nav-cta-title">Project Entry</span><span class="nav-cta-action">See 28 Solutions</span></a><a class="nav-cta-box" href="../mydigi-admin/"><span class="nav-cta-title">Admin</span><span class="nav-cta-action nav-cta-empty" aria-hidden="true">&nbsp;</span></a></nav></header>
 <main>
