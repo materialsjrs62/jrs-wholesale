@@ -382,6 +382,118 @@ header nav .nav-cta-empty{
 }
 </style>
 
+
+<style id="mydigi-final-premium-pass">
+/* Final visual-only refinement. No existing markup, scripts, data or destinations changed. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{
+  --navy:#0B1F3A;--navy2:#183858;--gold:#C9A24B;
+  --paper:#F8F6F1;--ink:#1E1E1E;--muted:#586474;--line:#e5dfd2;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.65}
+header{
+  background:linear-gradient(115deg,#081a32 0%,#0B1F3A 68%,#173553 100%);
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 5px 18px rgba(11,31,58,.12);
+}
+.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:0}
+.brand-main{line-height:1.18}
+.brand-byline,.brand-tagline,nav,.btn{font-family:Inter,Arial,sans-serif}
+nav{gap:8px}
+nav a,.btn{border-radius:9px}
+.navlink{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.045)}
+nav a:hover,.btn:hover{filter:brightness(1.06)}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 3px 10px rgba(201,162,75,.2)}
+.btn-outline{border-color:var(--gold);color:#fff}
+main{max-width:1100px;padding-top:26px}
+.hero{
+  border:1px solid rgba(201,162,75,.55);
+  border-radius:18px;
+  background:linear-gradient(120deg,#0B1F3A 0%,#183858 100%);
+  box-shadow:0 9px 25px rgba(11,31,58,.11);
+}
+.hero h1,.head h2,.numbers-say h2,.contact h2{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:700;
+}
+.hero-banner-line{font-family:'Playfair Display',Georgia,serif}
+.section{margin-top:34px}
+.head{margin-bottom:18px}
+.head h2,.numbers-say h2,.contact h2{font-size:clamp(23px,2.1vw,28px);line-height:1.3}
+.head h2:after{
+  content:"";display:block;width:42px;height:3px;margin-top:9px;
+  background:var(--gold);border-radius:2px;
+}
+.head p{font-family:Inter,Arial,sans-serif;color:var(--muted);font-size:15px}
+#services,#models,#credibility{
+  border-radius:16px;padding:clamp(19px,2.6vw,29px);
+  border:1px solid rgba(11,31,58,.09);
+  box-shadow:0 4px 16px rgba(11,31,58,.045);
+}
+#services{background:#fbf5e8}
+#models{background:#eef3f8}
+#credibility{background:#f0f1f2}
+.card,.model,.stat,.work,.update{
+  border:1px solid rgba(201,162,75,.42);
+  border-radius:15px;
+  box-shadow:0 5px 16px rgba(11,31,58,.07);
+}
+.service-body,.model-body{font-family:Inter,Arial,sans-serif}
+.service-body h3,.model h3{
+  color:var(--navy);font-family:'Playfair Display',Georgia,serif;
+  font-size:19px;line-height:1.35;
+}
+.service-body p,.model p,.body p{color:#485568;font-size:14px;line-height:1.65}
+.service-title-row .service-link,.body a{color:var(--navy)}
+#numbersSay{border:1px solid var(--gold);border-radius:15px;background:#fffdf8}
+#numbersSay .number-card{border:1px solid #e8dfcc;border-top:3px solid var(--gold);border-radius:12px;box-shadow:0 3px 10px rgba(11,31,58,.045)}
+#numbersSay .number-label{color:var(--navy)}
+#numbersSay .number-card strong,.stat strong{color:var(--navy)}
+.association{border-color:#e2d6bb;border-radius:9px;color:var(--navy)}
+.contact{background:var(--navy);border:1px solid var(--gold);border-radius:16px}
+.contact h2{color:#fff}
+footer{color:#657083;font-family:Inter,Arial,sans-serif}
+/* Compact, equal navigation cards with stronger text hierarchy. */
+header nav .nav-cta-box{
+  width:140px;min-width:140px;flex:0 0 140px;
+  min-height:68px;padding:8px 8px;gap:4px;
+  border:1px solid var(--gold);border-radius:10px;
+  background:linear-gradient(145deg,#183858,#0B1F3A);
+  box-shadow:0 3px 10px rgba(0,0,0,.12);
+}
+header nav .nav-cta-title{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:800;line-height:1.25}
+header nav .nav-cta-action{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;line-height:1.25;min-height:17px;color:#e8c879}
+header nav .nav-cta-empty{visibility:hidden}
+@media(max-width:760px){
+  main{padding-left:15px;padding-right:15px}
+  header nav{gap:7px}
+  header nav .nav-cta-box{width:136px;min-width:136px;flex-basis:136px;min-height:66px}
+  header nav .nav-cta-title{font-size:14px}
+  header nav .nav-cta-action{font-size:12px}
+}
+@media(max-width:520px){
+  #services,#models,#credibility{padding:15px;border-radius:13px}
+  header nav .nav-cta-box{
+    width:calc((100vw - 48px)/2);min-width:calc((100vw - 48px)/2);
+    flex-basis:calc((100vw - 48px)/2);min-height:66px;
+  }
+  .hero{border-radius:15px}
+}
+/* Reuse the existing WhatsApp link as a persistent contact shortcut. */
+header .brand a[href^="https://wa.me/"]{
+  position:fixed;right:18px;bottom:18px;z-index:1000;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:12px 17px;border:1px solid #fff;
+  border-radius:999px;background:var(--gold);color:var(--navy)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.22);font-size:14px;font-weight:800;
+  text-decoration:none!important;
+}
+@media(max-width:520px){
+  header .brand a[href^="https://wa.me/"]{right:12px;bottom:12px;min-height:44px;padding:10px 14px;font-size:12px}
+}
+</style>
+
 </head>
 <body><header><div class="brand"><div class="brand-main"><span style="color:#fff">Mydigi</span> <span>|</span> <span><em>digital growth made simple</em></span></div><div class="brand-byline">By Tapas · Founder, <a href="https://remotepmc.github.io/confident-closer-pwa/index.html?refresh=20&amp;utm_source=chatgpt.com" target="_blank" rel="noopener">Confident Closer</a></div><div class="brand-tagline">We help you grow your business digitally online with ERP automation.</div><div style="margin-top:7px;font-size:14px;font-weight:800"><a href="https://wa.me/917894531187" target="_blank" rel="noopener" style="color:#f0cf86;text-decoration:underline;text-underline-offset:3px">WhatsApp 7894531187 · talk&chat for help</a></div></div><nav><a class="navlink" href="#services">Services</a><a class="navlink" href="#models">Business Models</a><a class="navlink" href="#contact">Contact</a><a class="nav-cta-box" href="visitor-signup/"><span class="nav-cta-title">Visitors Sign Up</span><span class="nav-cta-action">Join Free</span></a><a class="nav-cta-box" href="https://remotepmc.github.io/ceg-payment-assurance/" target="_blank" rel="noopener"><span class="nav-cta-title">Project Entry</span><span class="nav-cta-action">See 28 Solutions</span></a><a class="nav-cta-box" href="../mydigi-admin/"><span class="nav-cta-title">Admin</span><span class="nav-cta-action nav-cta-empty" aria-hidden="true">&nbsp;</span></a></nav></header>
 <main>
