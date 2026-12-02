@@ -624,6 +624,9 @@ header nav .nav-cta-empty{display:none !important}
 /* New company introduction section. Header, existing banner, numbers and integrations are untouched. */
 .company-intro{margin:0 0 30px;padding:clamp(20px,3vw,32px);background:#fff;border:1px solid #dce3ed;border-left:4px solid #d9b66d;border-radius:18px;box-shadow:0 7px 22px rgba(16,33,60,.07)}
 .company-intro-main{display:grid;grid-template-columns:132px minmax(0,1fr);gap:clamp(18px,3vw,30px);align-items:start}
+.company-founder-column{width:132px;display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+.company-brochure-link{min-height:42px;width:100%;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;background:#F4E6BE;color:#0C1E3A;border:1px solid #C9A24B;border-radius:10px;text-decoration:none;font:700 12px/1.25 Arial,sans-serif;white-space:normal;box-sizing:border-box}
+.company-brochure-link span{font-size:17px;flex:0 0 auto}
 .company-founder-photo{width:132px;aspect-ratio:4/5;border:2px dashed #c9a24b;border-radius:10px;background:linear-gradient(145deg,#f8f9fb,#edf1f6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;color:#52627a}
 .company-founder-photo svg{width:36px;height:36px;margin-bottom:9px;color:#8a96a8}
 .company-founder-photo strong{font-size:12px;color:#20395f;line-height:1.35}
@@ -715,10 +718,13 @@ header nav .nav-cta-action{
 <main>
 <section class="company-intro" id="companyIntroduction" aria-labelledby="companyIntroTitle">
   <div class="company-intro-main">
-    <div class="company-founder-photo" role="img" aria-label="Reserved passport-size founder photograph slot">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2.2"/><path d="M8 41c1.8-8.1 7.4-12 16-12s14.2 3.9 16 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <strong>Founder / Management Photo</strong>
-      <span>Passport-size image slot</span>
+    <div class="company-founder-column">
+      <div class="company-founder-photo" role="img" aria-label="Reserved passport-size founder photograph slot">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2.2"/><path d="M8 41c1.8-8.1 7.4-12 16-12s14.2 3.9 16 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <strong>Founder / Management Photo</strong>
+        <span>Passport-size image slot</span>
+      </div>
+      <a target="_blank" rel="noopener" id="brochureLink" class="company-brochure-link" href="https://drive.google.com/file/d/1qSThAFwykyNdkw4_9uyvqCzKOTCmjdbG/view?usp=drivesdk"><span aria-hidden="true">🗄️</span> Mydigi Brochure</a>
     </div>
     <div class="company-intro-copy">
       <span class="eyebrow">COMPANY INTRODUCTION</span>
@@ -742,17 +748,7 @@ header nav .nav-cta-action{
   </div>
   <p class="company-intro-foot">Understand the problem. Structure the process. Apply the right technology. Track execution. Deliver measurable results.</p>
 </section>
-<section class="hero"><div><a target="_blank" rel="noopener"
-   id="brochureLink" href="https://drive.google.com/file/d/1qSThAFwykyNdkw4_9uyvqCzKOTCmjdbG/view?usp=drivesdk"
-   style="display:flex;align-items:center;justify-content:center;gap:8px;
-          width:fit-content;height:48px;margin:-16px -8px 12px auto;padding:0 14px;
-          box-sizing:border-box;background:#F4E6BE;color:#0C1E3A;
-          border:1px solid #C9A24B;border-radius:12px;text-decoration:none;
-          font-family:Arial,sans-serif;font-size:15px;font-weight:bold;white-space:nowrap;">
-  <span aria-hidden="true" style="font-size:24px;">🗄️</span>
-  Mydigi Brochure
-</a>
-<h1 id="heroTitle" class="hero-banner-line">18 ERP-Based Solutions for 45+ Business Problems</h1><p id="heroText" class="hero-description">From construction to many other business segments, our ERP-framed services solve real problems step by step. Open Project Entry above to see the details and browse Services below to view samples.</p><div class="hero-join-pill">Join our growing organization. It's free.</div><div class="numbers-say" id="numbersSay"></div><details class="explore-menu"><summary class="btn btn-gold">Explore Service</summary><div class="explore-options" id="exploreOptions"><span style="color:#68758a;padding:8px">Service links will be updated here.</span></div></details></div><div class="hero-art" id="heroArt">MYDIGI<br>Digital Services & Business Support</div></section>
+<section class="hero"><div><h1 id="heroTitle" class="hero-banner-line">18 ERP-Based Solutions for 45+ Business Problems</h1><p id="heroText" class="hero-description">From construction to many other business segments, our ERP-framed services solve real problems step by step. Open Project Entry above to see the details and browse Services below to view samples.</p><div class="hero-join-pill">Join our growing organization. It's free.</div><div class="numbers-say" id="numbersSay"></div><details class="explore-menu"><summary class="btn btn-gold">Explore Service</summary><div class="explore-options" id="exploreOptions"><span style="color:#68758a;padding:8px">Service links will be updated here.</span></div></details></div><div class="hero-art" id="heroArt">MYDIGI<br>Digital Services & Business Support</div></section>
 <section class="section" id="services"><div class="head"><h2>Our Services</h2><p>Six priority services are shown below. To see all 18 services and the 45+ problems they solve, open Project Entry and follow the guided steps.</p></div><div class="services" id="serviceGrid"></div><div class="services-more"><strong>+12 more services in Project Entry</strong><span>Tap Project Entry at the top of the page.</span></div><div class="services-guide"><strong>How to explore</strong><ol><li>Tap <b>Project Entry</b> at the top.</li><li>Choose the problem you want solved.</li><li>Open the matching service and read the sample.</li><li>Contact MyDigi on WhatsApp to request access.</li></ol><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a id="projectEntryBottom" href="https://remotepmc.github.io/ceg-payment-assurance/" target="_blank" rel="noopener" class="btn btn-gold">Open Project Entry — 16 Services</a><a id="visitorSignupBottom" href="https://materialsjrs62.github.io/jrs-wholesale/platform/mydigi-welcome/visitor-signup/" target="_blank" rel="noopener" class="btn btn-outline">Visitors Sign Up — Join Free</a></div></div></section>
 <section class="section" id="models"><div class="head"><h2>Business Models</h2><p>Multiple ways to work with MyDigi.</p></div><div class="models" id="modelGrid"></div></section>
 <section class="section" id="credibility"><div class="head"><h2>Our Experience & Reach</h2></div><div class="stats" id="statsGrid"></div><div class="head" style="margin-top:22px"><h3>Organisations & Industry Exposure</h3></div><div class="associations" id="experienceOrgs"></div></section>
