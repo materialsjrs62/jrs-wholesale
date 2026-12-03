@@ -12,13 +12,13 @@
 .crop-arrows button:nth-child(2){grid-column:1}
 .crop-arrows button:nth-child(3){grid-column:3}
 .crop-arrows button:nth-child(4){grid-column:2}
-.image-stage{height:190px;max-width:100%;overflow:hidden;position:relative;border:1px dashed #aebbd0;border-radius:8px;background:#eef1f6;touch-action:none;cursor:grab;user-select:none}
+.image-stage{height:360px;width:100%;max-width:100%;overflow:hidden;position:relative;border:1px dashed #aebbd0;border-radius:8px;background:#fff;touch-action:none;cursor:grab;user-select:none}
 .image-stage:active{cursor:grabbing}
-.image-stage img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.image-stage img{width:100%;height:100%;object-fit:contain;object-position:center center;pointer-events:none;display:block}
 .image-editor .zoom-row{display:flex;align-items:center;gap:10px;margin-top:8px}
 .image-editor input[type=range]{padding:0;flex:1}
 .image-editor small{display:block;color:#68758a;margin-top:5px}
-@media(max-width:650px){.image-stage{height:170px}}
+@media(max-width:650px){.image-stage{height:300px}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="../shared/backend.js"></script></head>
 <body><header class="top"><div class="brand">My<span>Digi</span> · Welcome Admin</div><a href="../mydigi-welcome/">Open Public Welcome Page ↗</a></header>
 <main><h1>MyDigi Welcome – Owner Control</h1><p class="muted">Manage the public Welcome banner and six priority services here. Existing layouts, image sizes and visitor functions remain unchanged.</p>
