@@ -764,20 +764,22 @@ header nav #finder18Top .nav-cta-action{font-size:10px!important}
 
 
 <style id="company-trust-proof-frame">
-/* Two equal image slots: founder portrait and a replaceable trust-proof JPG. */
-.company-founder-column{width:272px}
-.company-photo-pair{display:grid;grid-template-columns:repeat(2,132px);gap:8px;width:272px}
-.company-photo-pair .company-founder-photo{width:132px;min-width:0;box-sizing:border-box}
-.company-trust-proof-photo{background:#fff;border-style:dashed}
-.company-founder-column .founder-caption{max-width:132px}
-.company-founder-column .company-brochure-link{width:132px;margin-left:0}
+/* Stack the second trust-proof frame below the founder details; keep both frames passport-size. */
+.company-founder-column{width:132px;max-width:132px;min-width:0}
+.company-photo-pair{display:block;width:132px}
+.company-photo-pair .company-founder-photo,
+.company-trust-proof-photo{width:132px;height:auto;aspect-ratio:4/5;box-sizing:border-box}
+.company-founder-column .founder-caption{width:132px;max-width:132px}
+.company-founder-column .company-brochure-link{width:132px!important;max-width:132px;margin:8px 0 12px!important;padding:5px 4px!important;box-sizing:border-box;white-space:nowrap}
+.company-trust-proof-photo{display:block;background:#fff;border-style:dashed}
 @media(max-width:600px){
   .company-intro-main{grid-template-columns:minmax(0,1fr);gap:18px}
-  .company-founder-column{width:100%}
-  .company-photo-pair{grid-template-columns:repeat(2,92px);gap:8px;width:192px}
-  .company-photo-pair .company-founder-photo{width:92px}
-  .company-founder-column .founder-caption{max-width:192px}
-  .company-founder-column .company-brochure-link{width:92px}
+  .company-founder-column{width:92px;max-width:92px}
+  .company-photo-pair{width:92px}
+  .company-photo-pair .company-founder-photo,
+  .company-trust-proof-photo{width:92px;aspect-ratio:4/5}
+  .company-founder-column .founder-caption{width:92px;max-width:92px}
+  .company-founder-column .company-brochure-link{width:92px!important;max-width:92px}
 }
 </style>
 </head>
@@ -793,10 +795,10 @@ header nav #finder18Top .nav-cta-action{font-size:10px!important}
           <strong>Founder / Management Photo</strong>
           <span>Passport-size image slot</span>
         </div>
-        <div class="company-founder-photo company-trust-proof-photo" id="companyTrustProofPhoto" role="img" aria-label="Blank reserved image frame for testimonials and live project proof"></div>
       </div>
       <div class="founder-caption"><strong>Tapas Kumar Sahu</strong><span>Founder, MYDIGI</span><span>Graduate Civil Engineer</span><span>25+ Years' Experience</span></div>
       <a target="_blank" rel="noopener" id="brochureLink" class="company-brochure-link" href="https://drive.google.com/file/d/1qSThAFwykyNdkw4_9uyvqCzKOTCmjdbG/view?usp=drivesdk"><span aria-hidden="true">🗄️</span> Company</a>
+      <div class="company-founder-photo company-trust-proof-photo" id="companyTrustProofPhoto" role="img" aria-label="Blank reserved image frame for testimonials and live project proof"></div>
     </div>
     <div class="company-intro-copy">
       <span class="eyebrow">COMPANY INTRODUCTION</span>
