@@ -88,6 +88,13 @@ create policy "tasks in own notebooks" on public.nb_tasks
     )
   );
 
+-- Normalize the template constraint even if an earlier draft of this table exists.
+alter table public.nb_notebooks
+  drop constraint if exists nb_notebooks_template_check;
+alter table public.nb_notebooks
+  add constraint nb_notebooks_template_check
+  check (template in ('study', 'personal', 'business'));
+
 -- Keep updated_at current whenever a note or task is edited.
 create or replace function public.nb_set_updated_at()
 returns trigger
